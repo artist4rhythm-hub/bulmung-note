@@ -1,3 +1,4 @@
+/* v1.0.1 (2026-12-03): 관제탑 접속 통계를 계정 창(오른쪽 위 내 사진) 안 단추로 옮김(관제탑 주인에게만), 떠 있는 단추 숨김(data-menu) */
 // 불멍노트 — 모임 준비 · 준비물 · 예산 · 회비 · 공지
 import { MODULES, PACKAGES, POOL, FIRE_SAFETY, FIRE_SNACKS, OFTEN_MISSED } from './pool.js';
 import { firebaseConfig } from './firebase-config.js';
@@ -585,7 +586,7 @@ document.addEventListener('click', ev => {
   switch (a) {
     case 'login': return login();
     case 'acct': return modal(`<h2>계정</h2><p>${esc(S.user.displayName || '')}<br><span class="muted">${esc(S.user.email || '')}</span></p><p class="hint">모임은 이 계정에 저장돼요. 폰과 컴퓨터에서 같은 계정으로 로그인하면 이어서 쓸 수 있어요.</p>
-      <div class="row-btns"><button class="btn" data-act="theme">화면 밝기: ${themeName()}</button><button class="btn" data-act="logout">로그아웃</button><button class="btn pri" data-act="mclose">닫기</button></div><p class="note">불멍노트 v${VER}</p>`);
+      <div class="row-btns"><button class="btn" data-act="theme">화면 밝기: ${themeName()}</button><button class="btn" data-act="logout">로그아웃</button><button class="btn" type="button" data-hc-menu>접속 통계</button><button class="btn pri" data-act="mclose">닫기</button></div><p class="note">불멍노트 v${VER}</p>`);
     case 'theme': { const order = ['auto', 'light', 'dark']; const n = order[(order.indexOf(localStorage.getItem(LS_THEME) || 'auto') + 1) % 3]; try { localStorage.setItem(LS_THEME, n); } catch { } applyTheme(); b.textContent = '화면 밝기: ' + themeName(); return; }
     case 'logout': modal(); unsubs.forEach(u => u()); unsubs = []; FB.signOut(FB.auth); return;
     case 'mclose': return modal();
